@@ -13,6 +13,10 @@ The genesis of **Greenwood** started with a Fortran 90/95 code, xyzSTATS, that I
 * [Engineering graphene mechanical systems](http://pubs.acs.org/doi/abs/10.1021/nl3018059)
 * [Chemical gradients on graphene to drive droplet motion](http://pubs.acs.org/doi/abs/10.1021/nn304267b)
 * [Fullerenes generated from porous structures](http://pubs.rsc.org/-/content/articlelanding/2014/cp/c4cp03529a/unauth#!divAbstract)
+* [Tunable Adsorbate-Adsorbate Interactions on Graphene](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.111.115502)
 
+In the following pages we will give some examples of how **Greenwood** may be used to create molecular models and perform analysis on molecular dynamics results.
+
+Example of how to create a box of 35 DCAH molecules at a density of 0.25 g/ml.
 
 
