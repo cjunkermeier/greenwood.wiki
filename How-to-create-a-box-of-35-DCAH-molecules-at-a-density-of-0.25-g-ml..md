@@ -1,4 +1,4 @@
-The following example comes from the paper ["ReaxFF molecular dynamics simulations of intermediate species in dicyanamide anion and nitric acid hypergolic combustion"](http://iopscience.iop.org/article/10.1088/0965-0393/23/7/074007) by Weismiller et al. which used a pre-release version of Greenwood. 
+The following example comes from the paper ["ReaxFF molecular dynamics simulations of intermediate species in dicyanamide anion and nitric acid hypergolic combustion"](http://iopscience.iop.org/article/10.1088/0965-0393/23/7/074007) by Weismiller et al. which used a pre-release version of Greenwood. The code given here is updated to work with the current version Greenwood.
 
 First load the needed name spaces.
 <pre><code>
