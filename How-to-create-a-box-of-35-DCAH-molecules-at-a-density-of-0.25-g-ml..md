@@ -19,7 +19,7 @@ N   11.18361  10.64494  12.34951
 H   10.63120   9.81316  12.43579"))
 </code></pre>
 
-The vector of 3-tupes, lvs defines a cube that is 25 Angstroms on a side.   The function solution from the greenwood.solution namespace places 35 DCAH molecules, each with a random, non-overlapping, position and random orientation.  The write-xyz function from the greenwood.atomic-structure-output namespace creates a string that is written to the the file /somepath/DCAH-gas.xyz.
+The vector of 3-tupes, lvs defines a cube that is 25 Å Angstroms on a side.   The function solution from the greenwood.solution namespace places 35 DCAH molecules, each with a random, non-overlapping, position and random orientation.  The write-xyz function from the greenwood.atomic-structure-output namespace creates a string that is written to the the file /somepath/DCAH-gas.xyz.
 
 <pre><code>
 (def lvs [[25 0 0] [0 25 0] [0 0 25]])
