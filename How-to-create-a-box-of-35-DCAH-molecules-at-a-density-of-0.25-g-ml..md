@@ -27,4 +27,10 @@ The vector of 3-tupes, lvs defines a cube that is 25 Å on a side.   The functio
 (spit "/somepath/DCAH-gas.xyz" (gout/write-xyz gas-phase-single-component-DCAH))
 </code></pre>
 
-This paper used the reactive force field package ReaxFF.  While ReaxFF can use several different geometry input formats the ones that are used most often by the van Duin group are the BIOGRF and XGRF record formats.  
+This paper used the reactive force field package ReaxFF, so let's output the file into a format that can be used by ReaxFF.  While ReaxFF can use several different geometry input formats the ones that are used most often by the [van Duin group](https://www.mri.psu.edu/materials-computation-center/methods/reaxff-method) are the [BIOGRF and XTLGRF record formats](http://wag.caltech.edu/home/duin/reax_um.pdf).  
+
+
+
+
+
+
