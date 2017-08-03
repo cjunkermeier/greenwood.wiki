@@ -14,5 +14,5 @@ The genesis of **Greenwood** started with a Fortran 90/95 code, xyzSTATS, that I
 
 In the following pages we will give some examples of how **Greenwood** may be used to create molecular models and perform analysis on molecular dynamics results.
 
-* [How to create a box of 35 DCAH molecules at a density of 0.25 g/ml.](https://github.com/cjunkermeier/greenwood/wiki/How-to-create-a-box-of-35-DCAH-molecules-at-a-density-of-0.25-g-ml.)
+* [How to create a box of 35 DCAH molecules at a density of 0.25 g/ml.](https://github.com/cjunkermeier/greenwood/wiki/How-to-create-a-box-of-35-DCAH-molecules-at-a-density-of-0.25-g-per-ml.)
 * [How to Create Nanotubes.](https://github.com/cjunkermeier/greenwood/wiki/How-to-Create-Nanotubes)
