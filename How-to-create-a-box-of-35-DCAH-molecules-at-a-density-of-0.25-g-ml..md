@@ -1,4 +1,4 @@
-The following example comes from the paper ["ReaxFF molecular dynamics simulations of intermediate species in dicyanamide anion and nitric acid hypergolic combustion"](http://iopscience.iop.org/article/10.1088/0965-0393/23/7/074007) by Weismiller et al. which used a pre-release version of Greenwood. The code given here is updated to work with the current version Greenwood.
+The following example comes from the paper ["ReaxFF molecular dynamics simulations of intermediate species in dicyanamide anion and nitric acid hypergolic combustion"](http://iopscience.iop.org/article/10.1088/0965-0393/23/7/074007) which used a pre-release version of Greenwood. The code given here is updated to work with the current version Greenwood.
 
 First load the needed name spaces.
 <pre><code>
@@ -22,8 +22,8 @@ H   10.63120   9.81316  12.43579"))
 The vector of 3-tupes, lvs defines a cube that is 25 Å on a side.   The function solution from the greenwood.solution namespace places 35 DCAH molecules, each with a random, non-overlapping position and random orientation.  The write-xyz function from the greenwood.atomic-structure-output namespace creates a string that is written to the the file /somepath/DCAH-gas.xyz.
 
 <pre><code>
-(def lvs [[25 0 0] [0 25 0] [0 0 25]]) ; define a set of lattice vectors
-(def gas-phase-single-component-DCAH (gsol/solution [] lvs [0 0 0] 35 DCAH)) ; create a box of 35 DCAH molecules
+(def DCAHlvs [[25 0 0] [0 25 0] [0 0 25]]) ; define a set of lattice vectors
+(def gas-phase-single-component-DCAH (gsol/solution [] DCAHlvs [0 0 0] 35 DCAH)) ; create a box of 35 DCAH molecules
 (spit "/somepath/DCAH-gas.xyz" (gout/write-xyz gas-phase-single-component-DCAH))  ;output the results into a xyz file
 </code></pre>
 
@@ -38,7 +38,8 @@ XTLGRF records use keywords to specify a large number of geometry and run time o
 
 <pre><code>
 (defn write-XTLGRF
-"This function takes two inputs, mol and v.  mol is a vector of atoms in the system and v is the length of the side of a cubic box."
+"This function takes two inputs, mol and v.  mol is a vector of atoms in 
+ the system and v is the length of the side of a cubic box."
 [mol v]
 (cstr/join "\n"
 ["XTLGRF 200"  ;Keyword specifying the start of a new periodic record
@@ -48,10 +49,15 @@ XTLGRF records use keywords to specify a large number of geometry and run time o
 "END"]))  ;signifies the end of the record
 </code></pre>
 
+Using the function write-XTLGRF that we just defined we can now write out the box of 35 DCAH atoms.
 <pre><code>
 (spit "/somepath/DCAH-gas.geo" (write-XTLGRF gas-phase-single-component-DCAH 25.0))  ;output the XTLGRF record into a file
 </code></pre>
 
 
+We'll now check to make sure that our system of DCAH molecules has the density of 0.25 g/ml
+<pre><code>
+(gsol/sol-density DCAH-lvs [] gas-phase-single-component-DCAH)
+</code></pre>
 
 
