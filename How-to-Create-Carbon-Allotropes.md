@@ -1,6 +1,7 @@
 Much of my research is associated with differing forms of 2-D carbon allotropes.  Thus, I created the file graphitic.clj which contains functions for creating graphenes, graphenes with adsorbates, nanoribbons, carbon nanotubes, and other 1-D and 2-D allotropes of carbon.  With the proliferation of allotropes studied in the scientific literature my routines are nowhere near complete for making any carbon allotrope you want, but it is easy to add a function for a particular 2-D allotrope and then be able to produce 1-D structures or structures with adsorbates on them.
 
-##Graphene and Boron Nitride
+## Graphene and Boron Nitride
+
 The functions which create allotropes are designed so that they create a hash-map that contains the lattice vectors and the atomic coordinates.  To show how this works we'll start with creating a primitive unit cell of graphene.  To do this we'll first require the graphitic namespace, and then use the function graphene-primitive-unit-cell.
 
 <pre><code>
@@ -33,14 +34,15 @@ In the example above we used to carbon atoms to create graphene but we could hav
 (def BNsuper (sc/supercell (:mol BNunit) (:lvs BNunit) 2 2 0)) 
 </code></pre>
 
-##Nanoribbons
+## Nanoribbons
 
 
 
 
 
 
-##Graphenylene Tubes
+## Graphenylene Tubes
+
 <pre><code>
 (def ggc (g/biphenylene-carbon "C" "C" 1.485 1.476 1.365))
 (def tube (g/create-rolled-nanotube 4 2 ggc))
