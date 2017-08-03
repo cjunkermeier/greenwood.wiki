@@ -22,14 +22,35 @@ H   10.63120   9.81316  12.43579"))
 The vector of 3-tupes, lvs defines a cube that is 25 Å on a side.   The function solution from the greenwood.solution namespace places 35 DCAH molecules, each with a random, non-overlapping position and random orientation.  The write-xyz function from the greenwood.atomic-structure-output namespace creates a string that is written to the the file /somepath/DCAH-gas.xyz.
 
 <pre><code>
-(def lvs [[25 0 0] [0 25 0] [0 0 25]])
-(def gas-phase-single-component-DCAH (gsol/solution [] lvs [0 0 0] 35 DCAH))
-(spit "/somepath/DCAH-gas.xyz" (gout/write-xyz gas-phase-single-component-DCAH))
+(def lvs [[25 0 0] [0 25 0] [0 0 25]]) ; define a set of lattice vectors
+(def gas-phase-single-component-DCAH (gsol/solution [] lvs [0 0 0] 35 DCAH)) ; create a box of 35 DCAH molecules
+(spit "/somepath/DCAH-gas.xyz" (gout/write-xyz gas-phase-single-component-DCAH))  ;output the results into a xyz file
 </code></pre>
 
-This paper used the reactive force field package ReaxFF, so let's output the file into a format that can be used by ReaxFF.  While ReaxFF can use several different geometry input formats the ones that are used most often by the [van Duin group](https://www.mri.psu.edu/materials-computation-center/methods/reaxff-method) are the [BIOGRF and XTLGRF record formats](http://wag.caltech.edu/home/duin/reax_um.pdf).  
+This paper used the reactive force field package ReaxFF, so let's output the file into a format that can be used by ReaxFF.  While ReaxFF can use several different geometry input formats the ones that are used most often by the [van Duin group](https://www.mri.psu.edu/materials-computation-center/methods/reaxff-method) are the [BIOGRF and XTLGRF record formats](http://wag.caltech.edu/home/duin/reax_um.pdf).  Included in the **Greenwood** repository is a file that has a few functions for working with ReaxFF inputs and outputs (I mainly use it for creating geo files). To use this code the user will have to load the namespace:
+
+<pre><code>
+(use 'reaxff)
+</code></pre>
 
 
+XTLGRF records use keywords to specify a large number of geometry and run time options.  As such, I have found it more convenient to create a new function to output the records each time I start a new project.  Thus, in this case I am going to create the function write-XTLGRF which creates a vector of strings and uses the clojure.string/join function to concatenate them into the XTLGRF format that can be read by ReaxFF (as well as Cerius2, Jaguar). 
+
+<pre><code>
+(defn write-XTLGRF
+"This function takes two inputs, mol and v.  mol is a vector of atoms in the system and v is the length of the side of a cubic box."
+[mol v]
+(cstr/join "\n"
+["XTLGRF 200"  ;Keyword specifying the start of a new periodic record
+"DESCRP DCAHgas" ;Keyword and value to name the record DCAHgas
+(write-crystx v v v 90.00 90.00 90.00)  ;specifies the periodic box the system is in
+(write-reac-HETATM mol) ; specifies the positions of all of the atoms in the system
+"END"]))  ;signifies the end of the record
+</code></pre>
+
+<pre><code>
+(spit "/somepath/DCAH-gas.geo" (write-XTLGRF gas-phase-single-component-DCAH 25.0))  ;output the XTLGRF record into a file
+</code></pre>
 
 
 
