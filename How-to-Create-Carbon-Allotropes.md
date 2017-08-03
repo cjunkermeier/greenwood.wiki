@@ -23,16 +23,22 @@ Suppose we now want to make a supercell structure, to do so we'll need to employ
 <pre><code>
 (require '[greenwood.supercell :as sc])
 (def grunit (g/graphene-primitive-unit-cell "C" "C" 2.461)) ;define the variable grunit to hold the graphene unit cell
-(def grsuper (sc/supercell (:mol grunit) (:lvs gruint) 2 2 0)) ; grsuper holds graphene supercell
+(def grsuper (sc/supercell (:mol grunit) (:lvs gruint) 2 2 1)) ; grsuper holds graphene supercell
 </code></pre>
 
 
 In the example above we used to carbon atoms to create graphene but we could have easily made boron nitride:
 
 <pre><code>
-(def BNunit (g/graphene-primitive-unit-cell "B" "N" 2.461)) 
-(def BNsuper (sc/supercell (:mol BNunit) (:lvs BNunit) 2 2 0)) 
+(def BNunit (g/graphene-primitive-unit-cell "B" "N" 2.558)) 
+(def BNsuper (sc/supercell (:mol BNunit) (:lvs BNunit) 2 2 1)) 
 </code></pre>
+
+The result of which when written out is
+<pre><code>
+#greenwood.basics.cell{:lvs [[4.430585965761187 2.558 0] [4.430585965761187 -2.558 0] [0 0 15]], :mol (#greenwood.basics.atoms{:species "B", :coordinates [1.4768619885870624 0.0 0N], :charge nil, :neigh nil, :angles nil, :name nil, :pos 0} #greenwood.basics.atoms{:species "N", :coordinates [2.9537239771741253 0.0 0N], :charge nil, :neigh nil, :angles nil, :name nil, :pos 1} #greenwood.basics.atoms{:species "B", :coordinates [3.692154971467656 -1.279 0N], :charge nil, :neigh nil, :angles nil, :name nil, :pos 2} #greenwood.basics.atoms{:species "N", :coordinates [5.169016960054719 -1.279 0N], :charge nil, :neigh nil, :angles nil, :name nil, :pos 3} #greenwood.basics.atoms{:species "B", :coordinates [3.692154971467656 1.279 0N], :charge nil, :neigh nil, :angles nil, :name nil, :pos 4} #greenwood.basics.atoms{:species "N", :coordinates [5.169016960054719 1.279 0N], :charge nil, :neigh nil, :angles nil, :name nil, :pos 5} #greenwood.basics.atoms{:species "B", :coordinates [5.90744795434825 0.0 0N], :charge nil, :neigh nil, :angles nil, :name nil, :pos 6} #greenwood.basics.atoms{:species "N", :coordinates [7.384309942935312 0.0 0N], :charge nil, :neigh nil, :angles nil, :name nil, :pos 7})}
+</code></pre>
+
 
 ## Nanoribbons
 
