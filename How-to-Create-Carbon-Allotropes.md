@@ -86,21 +86,32 @@ Now that we have a C4F structure we can turn it into a larger supercell inside o
 Suppose now that we want to create a sheet of fluorinated graphene where some regions are fully fluorinated and some regions have no fluorine adatoms (see ).  We are now going to make a structure that will look something like a checker board when the view is expanded out to several out past the boundaries of the periodic cell.  This will leave us with a structure where the total fluorine coverage will be ~50%.
 
 <pre><code>
+(use 'clojure.core.matrix.operators)
+(:refer-clojure :exclude [* - + == /])
+
 (def GRarmchair (g/make-armchair-graphene-supercell "C" "C" "C" "C" (/ 2.6058 (cmat/sqrt 3)) 2 2 false))
 
-(def CFarmchair (-> (:mol GRarmchair) 
-                    (g/top-site-adsorption  (xyz-str->atoms "F 0 0 0") [0 2 4 6 8 10 12 14] 1.42)
-                    (g/top-site-adsorption  (xyz-str->atoms "F 0 0 0") [1 3 5 7 9 11 13 15] -1.42)))
-
-(def CFsc (sc/supercell CFarmchair (:lvs GRarmchair) 4 4 1))
-(def GRsc (sc/supercell GRarmchair (:lvs GRarmchair) 4 4 1))
 
 
-(def CF-graphene-checkerboard (-> (sc/patchwork-supercell (:mol CFsc) (:mol GRsc) #(g/four-square? %) 2)
+(require '[greenwood.mol :as mol])
+(def CFarmchair (-> (:mol GRarmchair)
+                    (g/top-site-adsorption  (xyz/xyz-str->atoms "F 0 0 0") [0 2 4 6 8 10 12 14] 1.42)
+                    (g/top-site-adsorption  (xyz/xyz-str->atoms "F 0 0 0") [1 3 5 7 9 11 13 15] -1.42)))
+
+(def CFsc  (sc/supercell CFarmchair (:lvs GRarmchair) 4 4 1))
+(def GRsc (sc/supercell (:mol GRarmchair) (:lvs GRarmchair) 4 4 1))
+               
+(defn shifted
+  [x]
+  (mol/shift (* -0.5 (apply + (drop-last (:lvs x))))  (:mol x)))
+
+
+(def CF-graphene-checkerboard (-> (sc/patchwork-supercell (shifted CFsc) (shifted GRsc) #(g/four-square? %) 2)
                                    (neigh/neighbors  0.1 1.9)
                                    (g/pre-optimize-adatom "F" [0 0 0.2])))
 
-(spit  "/Users/chadjunkermeier/Desktop/CF-graphene-checkerboard.xyz" (gout/write-xyz CF-graphene-checkerboard))
+
+(spit  "/SOMEPATH/CF-graphene-checkerboard.xyz" (gout/write-xyz CF-graphene-checkerboard))
 </code></pre>
 
 
