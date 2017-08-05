@@ -82,18 +82,13 @@ Now that we have a C4F structure we can turn it into a larger supercell inside o
 (def C4Fsc (supercell C4Farmchair (:lvs GRarmchair) 4 4 1))
 </code></pre>
 
+## Patchwork structures
+Suppose now that we want to create a sheet of fluorinated graphene where some regions are fully fluorinated and some regions have no fluorine adatoms (see ).  We are now going to make a structure that will look something like a checker board when the view is expanded out to several out past the boundaries of the periodic cell.  This will leave us with a structure where the total fluorine coverage will be ~50%.  To do this we will make a periodic supercell of graphene, GRarmchair, but with the approximate atomic distances between carbon atoms in fully fluorinated graphene (the C-C distance comes from ). We'll also build a fully fluorinated graphene supercell.
 
-Suppose now that we want to create a sheet of fluorinated graphene where some regions are fully fluorinated and some regions have no fluorine adatoms (see ).  We are now going to make a structure that will look something like a checker board when the view is expanded out to several out past the boundaries of the periodic cell.  This will leave us with a structure where the total fluorine coverage will be ~50%.
+Side note: The reason that we are using the same C-C bond length for both the graphene and the fluorinated graphene is that otherwise there will be a lattice mismatch, which we don't want right now, when we try to combine them. 
 
 <pre><code>
-(use 'clojure.core.matrix.operators)
-(:refer-clojure :exclude [* - + == /])
-
 (def GRarmchair (g/make-armchair-graphene-supercell "C" "C" "C" "C" (/ 2.6058 (cmat/sqrt 3)) 2 2 false))
-
-
-
-(require '[greenwood.mol :as mol])
 (def CFarmchair (-> (:mol GRarmchair)
                     (g/top-site-adsorption  (xyz/xyz-str->atoms "F 0 0 0") [0 2 4 6 8 10 12 14] 1.42)
                     (g/top-site-adsorption  (xyz/xyz-str->atoms "F 0 0 0") [1 3 5 7 9 11 13 15] -1.42)))
@@ -101,6 +96,9 @@ Suppose now that we want to create a sheet of fluorinated graphene where some re
 (def CFsc  (sc/supercell CFarmchair (:lvs GRarmchair) 4 4 1))
 (def GRsc (sc/supercell (:mol GRarmchair) (:lvs GRarmchair) 4 4 1))
                
+(use 'clojure.core.matrix.operators)
+(:refer-clojure :exclude [* - + == /])
+
 (defn shifted
   [x]
   (mol/shift (* -0.5 (apply + (drop-last (:lvs x))))  (:mol x)))
@@ -110,8 +108,9 @@ Suppose now that we want to create a sheet of fluorinated graphene where some re
                                    (neigh/neighbors  0.1 1.9)
                                    (g/pre-optimize-adatom "F" [0 0 0.2])))
 
+(def patchcheck (sc/supercell CF-graphene-checkerboard (:lvs CFsc) 2 2 1))
 
-(spit  "/SOMEPATH/CF-graphene-checkerboard.xyz" (gout/write-xyz CF-graphene-checkerboard))
+(spit  "/SOMEPATH/CF-graphene-checkerboard.xyz" (gout/write-xyz patchcheck))
 </code></pre>
 
 
