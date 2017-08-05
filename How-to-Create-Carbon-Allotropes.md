@@ -55,11 +55,53 @@ Suppose now that we want to add two fluorine atoms to the graphene supercell.  W
 <pre><code>
 (require '[greenwood.xyz :as xyz])
 
-(def C4F (g/top-site-adsorption (:mol GRsuper) (xyz/xyz-str->atoms "F 0 0 0") [1 5] 1.44))
+(def C4F (g/top-site-adsorption (:mol GRsuper) (xyz/xyz-str->atoms "F 0 0 0") [1 6] 1.44))
+</code></pre>
+
+If we spit the C4F structure that we just made into an .xyz file and view it in our favorite molecular viewer we'll find that the F atoms are a distance of 1.44 Å from the C atoms.  We'll also notice that the C atoms are all within a plane.  We can fix this with a little bit of by-hand pre-optimization.
+
+<pre><code>
+(require '[greenwood.neighbors :as neigh])
+(def C4F-pre-opt (-> (neigh/neighbors C4F 0.1 1.9)
+                   (g/pre-optimize-adatom "F" [0 0 0.2])))
+</code></pre>
+
+This fluorinated graphene structure based 2-by-2 graphene supercell is great, but many times we are interested in creating a supercell inside a rectangular cuboid periodic box.  To simplify that process we will turn to a different function; make-armchair-graphene-supercell.
+
+
+Now that we have a C4F structure we can turn it into a larger supercell inside of a rectangular cuboid periodic box.
+<pre><code>
+(require '[clojure.core.matrix :as cmat])
+
+(def GRarmchair (make-armchair-graphene-supercell "C" "C" "C" "C" 1.42 2 2 false))
+
+(def C4Farmchair (-> (top-site-adsorption (:mol GRarmchair) (xyz-str->atoms "F 0 0 0") [1 4 8 13] 1.42)
+                                (neighbors 0.1 1.8)
+                                (pre-optimize-adatom  "F" [0 0 0.2])))
+
+(def C4Fsc (supercell C4Farmchair (:lvs GRarmchair) 4 4 1))
 </code></pre>
 
 
+Suppose now that we want to create a sheet of fluorinated graphene where some regions are fully fluorinated and some regions have no fluorine adatoms (see ).  We are now going to make a structure that will look something like a checker board when the view is expanded out to several out past the boundaries of the periodic cell.  This will leave us with a structure where the total fluorine coverage will be ~50%.
 
+<pre><code>
+(def GRarmchair (g/make-armchair-graphene-supercell "C" "C" "C" "C" (/ 2.6058 (cmat/sqrt 3)) 2 2 false))
+
+(def CFarmchair (-> (:mol GRarmchair) 
+                    (g/top-site-adsorption  (xyz-str->atoms "F 0 0 0") [0 2 4 6 8 10 12 14] 1.42)
+                    (g/top-site-adsorption  (xyz-str->atoms "F 0 0 0") [1 3 5 7 9 11 13 15] -1.42)))
+
+(def CFsc (sc/supercell CFarmchair (:lvs GRarmchair) 4 4 1))
+(def GRsc (sc/supercell GRarmchair (:lvs GRarmchair) 4 4 1))
+
+
+(def CF-graphene-checkerboard (-> (sc/patchwork-supercell (:mol CFsc) (:mol GRsc) #(g/four-square? %) 2)
+                                   (neigh/neighbors  0.1 1.9)
+                                   (g/pre-optimize-adatom "F" [0 0 0.2])))
+
+(spit  "/Users/chadjunkermeier/Desktop/CF-graphene-checkerboard.xyz" (gout/write-xyz CF-graphene-checkerboard))
+</code></pre>
 
 
 
