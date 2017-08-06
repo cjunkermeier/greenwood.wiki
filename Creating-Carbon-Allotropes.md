@@ -164,8 +164,17 @@ The above method has the problem that you will likely have to delete the H atoms
 
 ## Unit Cells of Other Carbon 2-D Allotropes
 
-There has been a steady increase in the number and type of 2-D carbon allotropes that are discussed in the literature.  We by no means have a 
+There has been a steady increase in the number and type of 2-D carbon allotropes that are discussed in the literature.  We by no means have a complete listing of all of the allotropes that are out there, but we have made it simple to create 1-D and 2-D models using several of the allotropes.  Currently we have the following models:
 
+* alpha-graphyne
+* beta-graphyne
+* gamma-graphyne
+* biphenylene-carbon (graphenelyne) 
+* cyclic-3naphthylene
+* foureighteight-archimedean-tile
+* kagome
+* triazine-based-graphitic-carbon-nitride
+* Octafunctionalized-Biphenylenes
 
 
 
