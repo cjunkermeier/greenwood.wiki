@@ -156,10 +156,17 @@ The second way is to follow the steps found in ([PRB v47 p5485](https://journals
 The above method has the problem that you will likely have to delete the H atoms on the periodic ends of the nanoribbon.  That said, it is a small price to pay for creating nanoribbons that aren't zigzag, armchair, or even based on graphene.  Below is a nanoribbon based on a gamma-graphyne unit cell.
 
 <pre><code>
-(def fourtwoGNR (-> (gamma-graphyne "C" "C" 1.42 1.4 1.22 1) 
-                    (neigh/neighbors 0.1 1.8)
-                    (add-H)))
+(def fourtwoGNR (as-> (gamma-graphyne "C" "C" 1.42 1.4 1.22 1) x
+                    (unrolled-nanotube 4 2 x) 
+                    (neigh/neighbors x 0.1 1.8)
+                    (add-H x)))
 </code></pre>
+
+## Unit Cells of Other Carbon 2-D Allotropes
+
+There has been a steady increase in the number and type of 2-D carbon allotropes that are discussed in the literature.  We by no means have a 
+
+
 
 
 ## Graphenylene Tubes
