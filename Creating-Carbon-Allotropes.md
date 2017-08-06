@@ -175,7 +175,7 @@ There has been a steady increase in the number and type of 2-D carbon allotropes
 * kagome
 * triazine-based-graphitic-carbon-nitride
 * Octafunctionalized-Biphenylenes
-
+* porous-graphene
 
 
 ## Graphenylene Tubes
