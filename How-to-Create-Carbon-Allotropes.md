@@ -145,6 +145,21 @@ There are a couple of ways that we can make nanoribbons.  The first, simplest wa
 (spit  "/SOMEPATH/GNR-two.xyz" (gout/write-xyz (:mol GNR-two)))
 </code></pre>
 
+The second way is to follow the steps found in ([PRB v47 p5485](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.47.5485)) to get part way to making a nanotube.
+
+<pre><code>
+(def fourtwoGNR (-> (unrolled-nanotube 4 2 GRunit) 
+                    (neigh/neighbors 0.1 1.8)
+                    (add-H)))
+</code></pre>
+
+The above method has the problem that you will likely have to delete the H atoms on the periodic ends of the nanoribbon.  That said, it is a small price to pay for creating nanoribbons that aren't zigzag, armchair, or even based on graphene.  Below is a nanoribbon based on a gamma-graphyne unit cell.
+
+<pre><code>
+(def fourtwoGNR (-> (gamma-graphyne "C" "C" 1.42 1.4 1.22 1) 
+                    (neigh/neighbors 0.1 1.8)
+                    (add-H)))
+</code></pre>
 
 
 ## Graphenylene Tubes
@@ -152,5 +167,5 @@ There are a couple of ways that we can make nanoribbons.  The first, simplest wa
 <pre><code>
 (def ggc (g/biphenylene-carbon "C" "C" 1.485 1.476 1.365))
 (def tube (g/create-rolled-nanotube 4 2 ggc))
-(spit "/Users/chadjunkermeier/Desktop/greenwood.xyz" (out/write-xyz-string (:mol tube) (:lvs tube)))
+(spit "/SOMEPATH/Graphenylene_tube4x2.xyz" (out/write-xyz (:mol tube)))
 </code></pre>
