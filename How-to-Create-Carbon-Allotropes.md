@@ -135,7 +135,7 @@ In order to check that the structure that we just made works well, we can expand
 
 ## Nanoribbons
 
-There are a couple of ways that we can make nanoribbons.  The first, simplest way, is to use either make-armchair-nanoribbon or make-zigzag-nanoribbon.
+There are a couple of ways that we can make nanoribbons.  The first, simplest way, is to use either make-armchair-nanoribbon or make-zigzag-nanoribbon.  See if you can tell what the difference is between GNR-one and GNR-two defined below.
 
 <pre><code>
 (def GNR-one (g/make-armchair-nanoribbon "C" "C" "C" "C" 1.421 3 2 false))
