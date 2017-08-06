@@ -85,7 +85,7 @@ Now that we have a C4F structure we can turn it into a larger supercell inside o
 ## Patchwork Structures
 Suppose now that we want to create a sheet of fluorinated graphene where some regions are fully fluorinated and some regions have no fluorine adatoms (see ).  We are now going to make a structure that will look something like a checker board when the view is expanded out to several out past the boundaries of the periodic cell.  This will leave us with a structure where the total fluorine coverage will be ~50%.  To do this we will make a periodic supercell of graphene, GRarmchair, but with the approximate atomic distances between carbon atoms in fully fluorinated graphene (the C-C distance comes from ). We'll also build a fully fluorinated graphene supercell.
 
-Side note: The reason that we are using the same C-C bond length for both the graphene and the fluorinated graphene is that otherwise there will be a lattice mismatch, which we don't want right now, when we try to combine them. 
+Side note: The reason that we are using the same C-C bond length for both the graphene and the fluorinated graphene is that otherwise there will be a lattice mismatch when we try to combine them, which we don't want right now. 
 
 <pre><code>
 (def GRarmchair (g/make-armchair-graphene-supercell "C" "C" "C" "C" (/ 2.6058 (cmat/sqrt 3)) 2 2 false))
@@ -95,7 +95,12 @@ Side note: The reason that we are using the same C-C bond length for both the gr
 
 (def CFsc  (sc/supercell CFarmchair (:lvs GRarmchair) 4 4 1))
 (def GRsc (sc/supercell (:mol GRarmchair) (:lvs GRarmchair) 4 4 1))
-               
+</code></pre>
+
+
+Because of the way that the function four-square? is defined we need to, at least temporarily, move the supercells so that they are centered on the origin.  To do this we are going to define the function shifted that will move the structures.
+                
+<pre><code>
 (use 'clojure.core.matrix.operators)
 (:refer-clojure :exclude [* - + == /])
 
@@ -108,9 +113,18 @@ Side note: The reason that we are using the same C-C bond length for both the gr
                                    (neigh/neighbors  0.1 1.9)
                                    (g/pre-optimize-adatom "F" [0 0 0.2])))
 
+
+(require '[greenwood.empirical-data :as ed])
+
+(spit  "/SOMEPATH/CF-graphene-checkerboard.pdb" (gout/write-pdb CF-graphene-checkerboard [(ffirst (:lvs CFsc))  (second (second (:lvs CFsc))) (last (last (:lvs CFsc))) (* 0.5 ed/pi) (* 0.5 ed/pi) (* 0.5 ed/pi)] "P 1"))
+</code></pre>
+
+
+In order to check that the structure that we just made works well, we can expand the supercell, write it out to a pdb file and use our favorite molecular viewer to see that there are no issues at the periodic boundaries.               
+<pre><code>
 (def patchcheck (sc/supercell CF-graphene-checkerboard (:lvs CFsc) 2 2 1))
 
-(spit  "/SOMEPATH/CF-graphene-checkerboard.xyz" (gout/write-pdb (:mol patchcheck) [(ffirst (:lvs patchcheck))  (second (second (:lvs patchcheck))) (last (last (:lvs patchcheck)))] "P 1"))
+(spit  "/SOMEPATH/patchcheck.pdb" (gout/write-pdb (:mol patchcheck) [(ffirst (:lvs patchcheck))  (second (second (:lvs patchcheck))) (last (last (:lvs patchcheck))) (* 0.5 ed/pi) (* 0.5 ed/pi) (* 0.5 ed/pi)] "P 1"))
 </code></pre>
 
 
