@@ -232,6 +232,7 @@ There has been a steady increase in the number and type of 2-D carbon allotropes
 
 ## Graphenylene Tubes
 
+
 <pre><code>
 (def ggc (g/biphenylene-carbon "C" "C" 1.485 1.476 1.365))
 (def tube (g/create-rolled-nanotube 4 2 ggc))
