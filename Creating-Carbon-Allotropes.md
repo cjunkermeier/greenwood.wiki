@@ -82,6 +82,11 @@ Now that we have a C4F structure we can turn it into a larger supercell inside o
 (def C4Fsc (supercell C4Farmchair (:lvs GRarmchair) 4 4 1))
 </code></pre>
 
+
+If you use Greenwood to develop structures with adatoms please cite one (or more) of the following publications:
+* [Adsorption of NH2 on Graphene in the Presence of Defects and Adsorbates](http://pubs.acs.org/doi/abs/10.1021/jp309419x) 
+* [Highly Fluorinated Graphene](https://arxiv.org/abs/1302.6878) 
+
 ## Patchwork Structures
 Suppose now that we want to create a sheet of fluorinated graphene where some regions are fully fluorinated and some regions have no fluorine adatoms (see ).  We are now going to make a structure that will look something like a checker board when the view is expanded out to several out past the boundaries of the periodic cell.  This will leave us with a structure where the total fluorine coverage will be ~50%.  To do this we will make a periodic supercell of graphene, GRarmchair, but with the approximate atomic distances between carbon atoms in fully fluorinated graphene (the C-C distance comes from ). We'll also build a fully fluorinated graphene supercell.
 
@@ -130,7 +135,10 @@ In order to check that the structure that we just made works well, we can expand
 
 
 
+If you use Greenwood to develop structures using the function patchwork-supercell please cite one (or more) of the following publications:
 
+* [Engineering graphene mechanical systems](http://pubs.acs.org/doi/abs/10.1021/nl3018059)
+* [Structural transformations in chemically modified graphene](http://www.sciencedirect.com/science/article/pii/S0038109812002578)
 
 
 ## Nanoribbons
@@ -168,13 +176,13 @@ There has been a steady increase in the number and type of 2-D carbon allotropes
 
 * alpha-graphyne
 * beta-graphyne
-* gamma-graphyne
-* biphenylene-carbon (graphenelyne) 
+* gamma-graphyne (citations: [1](http://pubs.acs.org/doi/abs/10.1021/jp5062804), [2](http://aip.scitation.org/doi/abs/10.1063/1.4818616))
+* biphenylene-carbon (graphenelyne) (citations: [1](http://pubs.acs.org/doi/abs/10.1021/acs.jpclett.5b01707),[2](http://pubs.acs.org/doi/abs/10.1021/jp502119y),[]())
 * cyclic-3naphthylene
 * foureighteight-archimedean-tile
 * kagome
 * triazine-based-graphitic-carbon-nitride
-* Octafunctionalized-Biphenylenes
+* Octafunctionalized-Biphenylenes (citations: [1](http://www.sciencedirect.com/science/article/pii/S0009261414006939),[]())
 * porous-graphene
 
 
