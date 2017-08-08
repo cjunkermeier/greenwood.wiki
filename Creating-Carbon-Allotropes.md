@@ -172,16 +172,62 @@ The above method has the problem that you will likely have to delete the H atoms
 
 ## Unit Cells of Other Carbon 2-D Allotropes
 
-There has been a steady increase in the number and type of 2-D carbon allotropes that are discussed in the literature.  We by no means have a complete listing of all of the allotropes that are out there, but we have made it simple to create 1-D and 2-D models using several of the allotropes.  Currently we have the following models:
+There has been a steady increase in the number and type of 2-D carbon allotropes that are discussed in the literature.  We by no means have a complete listing of all of the allotropes that are out there, but we have made it simple to create 1-D and 2-D models using several of the allotropes.  Currently, we have the following motifs:
 
 * alpha-, beta-, and gamma-graphyne (citations: [1](http://pubs.acs.org/doi/abs/10.1021/jp5062804), [2](http://aip.scitation.org/doi/abs/10.1063/1.4818616))
+
+<pre><code>
+(g/alpha-graphyne "C" 1.417055  1.4 1.244)
+(g/beta-graphyne "C" "C" 1.43 1.4 1.2)
+(g/gamma-graphyne "C" "C" 1.42 1.4 1.22 1)
+</code></pre>
+
 * biphenylene-carbon (graphenelyne) (citations: [3](http://pubs.acs.org/doi/abs/10.1021/jp211300n),[4](http://pubs.acs.org/doi/abs/10.1021/jp502119y),[5](http://pubs.rsc.org/en/Content/ArticleLanding/2013/TC/c3tc30302k#!divCitation))
+
+<pre><code>
+(g/biphenylene-carbon "C" "C" 1.485 1.476 1.365)
+(g/biphenylene-carbon "B" "N" 1.485 1.476 1.365)
+</code></pre>
+
 * cyclic-3naphthylene (citations: [6](https://benthamopen.com/ABSTRACT/TOOCJ-5-117))
+
+<pre><code>
+(g/cyclic-3naphthylene "B" "N" 1.485)
+</code></pre>
+
 * foureighteight-archimedean-tile (citations:[6](https://benthamopen.com/ABSTRACT/TOOCJ-5-117))
+
+<pre><code>
+(g/foureighteight-archimedean-tile "C" 1.485 1.476)
+</code></pre>
+
 * kagome (Trihexagonal tiling) (citations:[7](https://en.wikipedia.org/wiki/Trihexagonal_tiling))
+  These may not work as materials.
+<pre><code>
+(g/simple-kagome "C" 1.421)
+(g/kagome "C" 1.42 1.4)
+</code></pre>
+
 * triazine-based-graphitic-carbon-nitride
+
+<pre><code>
+(g/triazine-based-graphitic-carbon-nitride "N" "C" 1.455)
+</code></pre>
+
 * Octafunctionalized-Biphenylenes (citations: [8](http://www.sciencedirect.com/science/article/pii/S0009261414006939),[9](http://pubs.acs.org/doi/abs/10.1021/ja961065y),[10](http://onlinelibrary.wiley.com/doi/10.1002/anie.201309324/full))
+
+<pre><code>
+(g/Octafunctionalized-Biphenylenes "B" "N" 1.4995052857142857  1.465623 1.49851875  1.51432575)
+(g/Octafunctionalized-Biphenylenes-type2 "C" "C" 1.539807 1.415841  1.394072  1.450921 1.436087 1.441179 1.443518)
+</code></pre>
+
 * porous-graphene (citations: [3](http://pubs.acs.org/doi/abs/10.1021/jp211300n))
+
+<pre><code>
+(g/porous-graphene "C" "C" "H" 1.421 1.421 1.09 1.09)
+(g/porous-graphene "B" "N" "H" 1.506590 1.460214 1.219986 1.047633)
+</code></pre>
+
 
 
 ## Graphenylene Tubes
