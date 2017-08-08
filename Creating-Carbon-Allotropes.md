@@ -175,13 +175,13 @@ The above method has the problem that you will likely have to delete the H atoms
 There has been a steady increase in the number and type of 2-D carbon allotropes that are discussed in the literature.  We by no means have a complete listing of all of the allotropes that are out there, but we have made it simple to create 1-D and 2-D models using several of the allotropes.  Currently we have the following models:
 
 * alpha-, beta-, and gamma-graphyne (citations: [1](http://pubs.acs.org/doi/abs/10.1021/jp5062804), [2](http://aip.scitation.org/doi/abs/10.1063/1.4818616))
-* biphenylene-carbon (graphenelyne) (citations: [3](http://pubs.acs.org/doi/abs/10.1021/jp211300n),[4](http://pubs.acs.org/doi/abs/10.1021/jp502119y)[5](http://pubs.rsc.org/en/Content/ArticleLanding/2013/TC/c3tc30302k#!divCitation))
-* cyclic-3naphthylene [6](https://benthamopen.com/ABSTRACT/TOOCJ-5-117)
-* foureighteight-archimedean-tile [6](https://benthamopen.com/ABSTRACT/TOOCJ-5-117)
-* kagome
+* biphenylene-carbon (graphenelyne) (citations: [3](http://pubs.acs.org/doi/abs/10.1021/jp211300n),[4](http://pubs.acs.org/doi/abs/10.1021/jp502119y),[5](http://pubs.rsc.org/en/Content/ArticleLanding/2013/TC/c3tc30302k#!divCitation))
+* cyclic-3naphthylene (citations: [6](https://benthamopen.com/ABSTRACT/TOOCJ-5-117))
+* foureighteight-archimedean-tile (citations:[6](https://benthamopen.com/ABSTRACT/TOOCJ-5-117))
+* kagome (Trihexagonal tiling) (citations:[7](https://en.wikipedia.org/wiki/Trihexagonal_tiling))
 * triazine-based-graphitic-carbon-nitride
-* Octafunctionalized-Biphenylenes (citations: [1](http://www.sciencedirect.com/science/article/pii/S0009261414006939))
-* porous-graphene
+* Octafunctionalized-Biphenylenes (citations: [8](http://www.sciencedirect.com/science/article/pii/S0009261414006939),[9](http://pubs.acs.org/doi/abs/10.1021/ja961065y),[10](http://onlinelibrary.wiley.com/doi/10.1002/anie.201309324/full))
+* porous-graphene (citations: [3](http://pubs.acs.org/doi/abs/10.1021/jp211300n))
 
 
 ## Graphenylene Tubes
