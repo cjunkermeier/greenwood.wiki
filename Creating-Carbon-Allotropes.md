@@ -232,7 +232,7 @@ There has been a steady increase in the number and type of 2-D carbon allotropes
 
 ## Carbon Nanotubes
 
-The simplest way to make a carbon nanotube based on the rolling of a graphene sheet is through the use of the create-nanotube function.  For example we can make a (6,0) zigzag nanotube using the command:
+To make a carbon nanotube based on the rolling of a graphene sheet is through the use of the create-nanotube function.  For example we can make a (6,0) zigzag nanotube using the command:
 
 <pre><code>
 (g/create-nanotube 6 0 (g/graphene-primitive-unit-cell "C" "C" 2.461))
@@ -244,8 +244,3 @@ We can use the same process on any 2-D material that has the same lattice vector
 (g/create-nanotube 6 0 (g/biphenylene-carbon "C" "C" 1.485 1.476 1.365))
 </code></pre>
 
-<pre><code>
-(def ggc (g/biphenylene-carbon "C" "C" 1.485 1.476 1.365))
-(def tube (g/create-rolled-nanotube 4 2 ggc))
-(spit "/SOMEPATH/Graphenylene_tube4x2.xyz" (out/write-xyz (:mol tube)))
-</code></pre>
