@@ -13,6 +13,9 @@ The genesis of **Greenwood** started with a Fortran 90/95 code, xyzSTATS, that I
 * [Fullerenes generated from porous structures](http://pubs.rsc.org/-/content/articlelanding/2014/cp/c4cp03529a/unauth#!divAbstract)
 * [Tunable Adsorbate-Adsorbate Interactions on Graphene](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.111.115502)
 
+A recent article that heavily used Greenwood is:
+* [Ground state determination and band gaps of bilayers of graphenylenes and octafunctionalized-biphenylenes](https://www.sciencedirect.com/science/article/pii/S0927025619301879?via%3Dihub)
+
 In the following pages, I will give some examples of how **Greenwood** may be used to create molecular models and perform analysis of molecular dynamics results.
 
 * [How to create a box of 35 DCAH molecules at a density of 0.25 g/ml](https://github.com/cjunkermeier/greenwood/wiki/How-to-create-a-box-of-35-DCAH-molecules-at-a-density-of-0.25-g-per-ml.)
